@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive timeline of José Rizal's journey through Asia, America and Europe, 1888–1891.">
+<title>Rizal's Second European &amp; Research Period</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bar"></div>
+
+<header>
+<nav>
+<a class="logo" href="#top">Rizal · 1888–1891</a>
+<ul>
+<li><a href="#globe">Globe</a></li>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#year1888">1888</a></li>
+<li><a href="#year1889">1889</a></li>
+<li><a href="#year1890">1890</a></li>
+<li><a href="#year1891">1891</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="top">
+<canvas id="fx"></canvas>
+<div class="hero-content">
+<h3>1888 — 1891</h3>
+<h1 id="title">The Second European &amp; Research Period</h1>
+<p>Follow José Rizal's journey through Hong Kong, Japan, America, London, Paris, Brussels and Ghent during the most influential years of his intellectual and reformist life.</p>
+<a href="#globe" class="hero-btn">Begin Journey</a>
+</div>
+<div class="scroll-cue">scroll</div>
+</section>
+
+<section id="globe">
+<h2>Follow the Journey</h2>
+<p class="gs">Drag the Earth to spin it · click a glowing pin · or press play</p>
+<div class="gw"><canvas id="gl"></canvas><div id="gp"></div></div>
+<button class="hero-btn" id="gplay">▶ Play the journey</button>
+</section>
+
+<section id="intro">
+<h2>The Journey at a Glance</h2>
+<p>Pressured by threats after <em>Noli Me Tangere</em>, Rizal left home to keep fighting for reform from abroad. Across four years he researched in the British Museum, wrote for <em>La Solidaridad</em>, and completed <em>El Filibusterismo</em>. Explore each stop below, and filter the timeline by place.</p>
+<div class="stats">
+<div><b class="n" data-t="4">0</b><span>Years</span></div>
+<div><b class="n" data-t="10">0</b><span>Cities</span></div>
+<div><b class="n" data-t="2">0</b><span>Landmark Works</span></div>
+</div>
+</section>
+
+<div id="tl">
+<div class="chips" id="chips"></div>
+<noscript><p style="padding:40px;text-align:center">Please enable JavaScript to view the interactive timeline.</p></noscript>
+<div class="boat" id="boat" aria-hidden="true"><i><svg viewBox="0 0 44 132" width="34" height="102">
+<defs><linearGradient id="wk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#183a5a" stop-opacity=".4"/><stop offset="1" stop-color="#183a5a" stop-opacity="0"/></linearGradient></defs>
+<g class="wk"><path d="M22 86 4 132H40Z" fill="url(#wk)"/><path d="M22 88C24 100 28 110 30 126M22 88C20 100 16 110 14 126" stroke="#183a5a" stroke-opacity=".3" fill="none" stroke-width="1.2"/></g>
+<path d="M22 2C33 16 35 40 33 70C32 82 28 90 22 90C16 90 12 82 11 70C9 40 11 16 22 2Z" fill="#183a5a" stroke="#f5d37a" stroke-width="1.6"/>
+<path d="M22 12C29 24 30 44 29 68C28 78 26 83 22 83C18 83 16 78 15 68C14 44 15 24 22 12Z" fill="#efe3c4"/>
+<rect x="17" y="40" width="10" height="22" rx="3" fill="#8b1e3f"/><circle cx="22" cy="48" r="3.2" fill="#f5d37a"/><circle cx="22" cy="58" r="3.2" fill="#f5d37a"/>
+<path d="M22 14V30" stroke="#8b1e3f" stroke-width="1.6"/></svg></i></div>
+</div>
+
+<section id="summary">
+<h2>Summary</h2>
+<p>Between 1888 and 1891, Rizal's travels and research broadened his understanding of history, society, education, and reform. These experiences culminated in the completion and publication of <em>El Filibusterismo</em> and strengthened his role in the Filipino reform movement.</p>
+</section>
+
+<footer>Rizal's Second European &amp; Research Period · 1888–1891</footer>
+<div class="where" id="where"></div>
+<button class="back-top" id="up" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>
