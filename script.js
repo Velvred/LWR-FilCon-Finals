@@ -211,34 +211,3 @@ boat.classList.add('mv');clearTimeout(mvT);mvT=setTimeout(()=>boat.classList.rem
 if(!run){run=1;requestAnimationFrame(step)}};
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
 calc();cy=ty;boat.style.top=cy+'px';boat.classList.add('dn')})();
-
-
-/* ===== PRECISE, SMOOTH SCROLL TO FULL-SCREEN SECTIONS ===== */
-(()=>{
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;      /* easeInOutCubic */
-let raf=0;
-const stop=()=>cancelAnimationFrame(raf);
-function go(y,d=1100){
-  stop();
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo({top:y,behavior:'instant'});return}
-  const s=scrollY,c=y-s,t0=performance.now();
-  (function f(n){
-    const p=Math.min((n-t0)/d,1);
-    scrollTo({top:s+c*ease(p),behavior:'instant'});   /* 'instant' stops CSS smooth-scroll from fighting the animation */
-    if(p<1)raf=requestAnimationFrame(f);
-  })(t0);
-}
-/* let the user interrupt with the wheel, touch or keys */
-['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
-
-/* sections that should land flush at the top of the screen */
-const FLUSH=['#top','#globe','#intro','#summary'];
-document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]');
-  if(!a||!FLUSH.includes(a.hash))return;
-  const t=document.querySelector(a.hash);
-  if(!t)return;
-  e.preventDefault();
-  go(t.getBoundingClientRect().top+scrollY);
-});
-})();
